@@ -1,35 +1,35 @@
 {
-  "run_time": "2026-11-27T18:46:54Z",
+  "run_time": "2026-11-28T17:26:44Z",
   "first_run_date": "2026-11-18",
-  "days_with_success": 5,
-  "open": 5991,
-  "new_today": 43,
-  "removed_today": 235,
+  "days_with_success": 6,
+  "open": 5897,
+  "new_today": 21,
+  "removed_today": 124,
   "sources": [
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1398
+      "count": 1307
     },
     {
       "name": "morganstanley",
       "ok": true,
-      "count": 1097
+      "count": 1096
     },
     {
       "name": "fidelity",
       "ok": true,
-      "count": 849
+      "count": 848
     },
     {
       "name": "merrill",
       "ok": true,
-      "count": 489
+      "count": 487
     },
     {
       "name": "lpl",
       "ok": true,
-      "count": 325
+      "count": 327
     },
     {
       "name": "raymondjames",
@@ -54,7 +54,7 @@
     {
       "name": "robinhood",
       "ok": true,
-      "count": 161
+      "count": 162
     },
     {
       "name": "plaid",
@@ -74,12 +74,12 @@
     {
       "name": "mercury",
       "ok": true,
-      "count": 68
+      "count": 67
     },
     {
       "name": "altruist",
       "ok": true,
-      "count": 63
+      "count": 62
     },
     {
       "name": "sofi",

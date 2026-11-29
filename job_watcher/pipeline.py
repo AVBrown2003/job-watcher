@@ -58,7 +58,13 @@ def make_status(rows: list[dict], results: list[dict], run_time: str, date: str)
     }
 
 
-def issue_body(rows: list[dict], date: str, status: dict) -> str:
+# GitHub rejects an issue body or comment over 65,536 characters.
+PART_LIMIT = 60000
+MORE_MARK = "<!-- job-watcher:more -->"   # marks the overflow comments the pipeline wrote
+
+
+def issue_parts(rows: list[dict], date: str, status: dict) -> list[str]:
+    """The day's full list of changes: [issue body, overflow comment, ...]."""
     new = [r for r in rows if r["first_seen"] == date and not r["first_run"]]
     removed = [r for r in rows if r["removed_date"] == date]
 
@@ -77,21 +83,26 @@ def issue_body(rows: list[dict], date: str, status: dict) -> str:
     ]
     if failed:
         out.append(f"Sources that failed today: {', '.join(failed)}.")
-    # GitHub rejects issue bodies over 65,536 chars: give each list half the
-    # room, role matches first (lines() sorts them first), and say what was cut.
-    def capped(items, budget):
-        kept, used = [], 0
-        for line in lines(items):
-            if used + len(line) + 1 > budget:
-                kept.append(f"- ...and {len(items) - len(kept)} more, see data/history.csv")
-                break
-            kept.append(line)
-            used += len(line) + 1
-        return kept
+    out += ["", f"## New postings ({len(new)})", *lines(new),
+            "", f"## Removed postings ({len(removed)})", *lines(removed)]
 
-    out += ["", f"## New postings ({len(new)})", *capped(new, 30000),
-            "", f"## Removed postings ({len(removed)})", *capped(removed, 30000)]
-    return "\n".join(out)
+    # Fill the body, then as many comments as it takes. Nothing is left out.
+    parts, current, used, heading = [], [], 0, ""
+    for line in out:
+        if current and used + len(line) + 1 > PART_LIMIT:
+            parts.append(current)
+            current = [MORE_MARK]
+            if not line.startswith("## "):
+                current.append(f"{heading}, continued")
+            used = sum(len(x) + 1 for x in current)
+        if line.startswith("## "):
+            heading = line
+        current.append(line)
+        used += len(line) + 1
+    parts.append(current)
+    if len(parts) > 1:
+        parts[0] += ["", "_The list continues in the comments below._"]
+    return ["\n".join(p) for p in parts]
 
 
 def gh(*args: str, check: bool = True, stdin: str | None = None) -> str:
@@ -103,19 +114,29 @@ def gh(*args: str, check: bool = True, stdin: str | None = None) -> str:
     return proc.stdout
 
 
-def update_issues(date: str, body: str) -> None:
-    """Open (or update) today's issue; close every older date-titled issue."""
+def update_issues(date: str, parts: list[str]) -> None:
+    """Open (or update) today's issue, close older date-titled issues, post any overflow."""
+    body, extra = parts[0], parts[1:]
     issues = json.loads(gh("issue", "list", "--state", "open", "--limit", "100",
                            "--json", "number,title"))
     today = [i for i in issues if i["title"] == date]
     if today:
-        gh("issue", "edit", str(today[0]["number"]), "--body-file", "-", stdin=body)
+        number = str(today[0]["number"])
+        gh("issue", "edit", number, "--body-file", "-", stdin=body)
+        # a second run the same day replaces the earlier run's overflow comments
+        old = gh("api", f"repos/{{owner}}/{{repo}}/issues/{number}/comments", "--paginate",
+                 "--jq", f'.[] | select(.body | startswith("{MORE_MARK}")) | .id')
+        for comment_id in old.split():
+            gh("api", "-X", "DELETE", f"repos/{{owner}}/{{repo}}/issues/comments/{comment_id}")
     else:
-        gh("issue", "create", "--title", date, "--body-file", "-", stdin=body)
+        url = gh("issue", "create", "--title", date, "--body-file", "-", stdin=body)
+        number = url.strip().rsplit("/", 1)[-1]
     for issue in issues:
         title = issue["title"]
         if title != date and build.DATE_RE.match(title) and title < date:
             gh("issue", "close", str(issue["number"]), "--comment", f"Superseded by {date}.")
+    for part in extra:
+        gh("issue", "comment", number, "--body-file", "-", stdin=part)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -140,7 +161,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if not args.no_issues:
         try:
-            update_issues(date, issue_body(rows, date, status))
+            update_issues(date, issue_parts(rows, date, status))
         except Exception as exc:  # noqa: BLE001 - the issue must never block the data commit
             print(f"::warning::issue step failed: {exc}")
     return 0

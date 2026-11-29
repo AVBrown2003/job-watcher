@@ -104,7 +104,9 @@ function renderMarket(m, lastDate) {
   // 6. locations
   const loc = m.perLocation[0];
   set(6, loc ? `${loc.label} has the most open postings (${loc.value})` : "No locations yet",
-    `Top ${Math.min(10, m.perLocation.length)} locations among open postings as of the last run.`);
+    `Top ${Math.min(10, m.perLocation.length)} locations among open postings as of the last run.` +
+    (m.perLocation.slice(0, 10).some(l => /^\d+ Locations$/.test(l.label))
+      ? ' A label such as "2 Locations" is how a Workday board lists a posting open in several places; it is counted exactly as listed.' : ""));
   hbars($("c6"), m.perLocation.slice(0, 10), C.teal);
 }
 

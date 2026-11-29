@@ -13,7 +13,7 @@ A tool that watches the job market for **financial advisor** roles. Every day Gi
 2. Every source is called and saved as `data/raw/<date>/<source>.json.gz`. A source that fails writes no raw file that day; one failing source does not stop the run. An empty board is also treated as a failed call, so a glitch cannot make every posting look removed. The result of every source is in `data/raw/<date>/results.json`.
 3. `data/history.csv` is rebuilt from the raw files alone (see below).
 4. `data/status.json` is written for the latest run.
-5. The day's GitHub Issue is opened (or updated, on a second run the same day) and the previous day's is closed.
+5. The day's GitHub Issue is opened (or updated, on a second run the same day) and the previous day's is closed. Every new and removed posting is listed with a link; a list too long for one issue continues in comments on it.
 6. The raw files, history and status are committed.
 
 A second run on the same UTC day replaces that day's raw files and issue, so each day counts once.
@@ -87,7 +87,7 @@ History rules, applied day by day for each source that has a raw file that day:
 Three pages that load the two data files in the browser and compute everything there:
 
 - **Today** (`index.html`): last run time, status of every source, sorted by postings listed (each shown with its capitalized name, logo and company color, and a green check or red X), the four counts, and the new and removed postings of the latest run.
-- **Browse** (`browse.html`): open postings, in-role or all, with filters (employer, location, days open), each a text box with suggestions (location has States and Cities tabs, with street addresses left out), title search, sort by first-seen date, an apply link, and a star to save a posting to a shortlist that stays in the browser.
+- **Browse** (`browse.html`): open postings, in-role or all, with filters (employer, location, days open), each a text box with suggestions (location asks for a state, then offers that state's cities, with street addresses left out), title search, sort by first-seen date, an apply link, and a star to save a posting to a shortlist that stays in the browser.
 - **Market** (`market.html`): six findings computed from the history (new per day, removed per day, open per employer, days open and its median, share removed within seven days, top locations).
 
 The site is installable (`manifest.webmanifest`, `sw.js`). Online it loads fresh data; offline it opens and shows the last data it loaded.
@@ -104,10 +104,10 @@ The site is installable (`manifest.webmanifest`, `sw.js`). Online it loads fresh
 | `tests/test_convert.py` | tests each source type's conversion to the common columns (Greenhouse, Ashby, Lever, Workday), Workday paging and search term, and the 15+ employer requirement |
 | `tests/test_role.py` | tests the title rule |
 | `tests/test_build.py` | tests first-seen, last-seen, removed and re-opened logic, and that the build is reproducible |
-| `tests/test_pipeline.py` | tests the status counts, the issue text, and that a failed source or a second run behaves correctly |
+| `tests/test_pipeline.py` | tests the status counts, the issue text and its overflow comments, and that a failed source or a second run behaves correctly |
 | `tests/conftest.py` | lets the tests import the `job_watcher` package |
 | `.github/workflows/daily.yml` | daily schedule: runs the pipeline and commits `data/` |
-| `.github/workflows/tests.yml` | runs pytest on every push |
+| `.github/workflows/tests.yml` | runs pytest on every push and after each daily run |
 | `index.html`, `browse.html`, `market.html` | the three pages |
 | `assets/style.css` | shared look (one navigation bar, fonts, colors) |
 | `assets/common.js` | navigation bar, data loading, CSV parser |

@@ -1,25 +1,25 @@
 {
-  "run_time": "2026-11-29T17:34:15Z",
+  "run_time": "2026-11-30T22:15:49Z",
   "first_run_date": "2026-11-18",
-  "days_with_success": 7,
-  "open": 5841,
-  "new_today": 1,
-  "removed_today": 58,
+  "days_with_success": 8,
+  "open": 5702,
+  "new_today": 200,
+  "removed_today": 405,
   "sources": [
     {
       "name": "wellsfargo",
       "ok": true,
-      "count": 1257
+      "count": 1130
     },
     {
       "name": "morganstanley",
       "ok": true,
-      "count": 1093
+      "count": 1086
     },
     {
       "name": "fidelity",
       "ok": true,
-      "count": 848
+      "count": 843
     },
     {
       "name": "merrill",
@@ -29,22 +29,22 @@
     {
       "name": "lpl",
       "ok": true,
-      "count": 327
+      "count": 324
     },
     {
       "name": "raymondjames",
       "ok": true,
-      "count": 305
+      "count": 302
     },
     {
       "name": "brex",
       "ok": true,
-      "count": 262
+      "count": 268
     },
     {
       "name": "coinbase",
       "ok": true,
-      "count": 257
+      "count": 254
     },
     {
       "name": "affirm",
@@ -59,22 +59,22 @@
     {
       "name": "plaid",
       "ok": true,
-      "count": 144
+      "count": 142
     },
     {
       "name": "chime",
       "ok": true,
-      "count": 76
+      "count": 78
     },
     {
       "name": "upstart",
       "ok": true,
-      "count": 74
+      "count": 71
     },
     {
       "name": "mercury",
       "ok": true,
-      "count": 67
+      "count": 68
     },
     {
       "name": "altruist",
@@ -84,17 +84,17 @@
     {
       "name": "sofi",
       "ok": true,
-      "count": 57
+      "count": 61
+    },
+    {
+      "name": "savvy",
+      "ok": true,
+      "count": 35
     },
     {
       "name": "vestwell",
       "ok": true,
       "count": 35
-    },
-    {
-      "name": "savvy",
-      "ok": true,
-      "count": 34
     },
     {
       "name": "nerdwallet",

@@ -1,0 +1,118 @@
+[
+  {
+    "name": "betterment",
+    "ok": true,
+    "count": 21
+  },
+  {
+    "name": "altruist",
+    "ok": true,
+    "count": 62
+  },
+  {
+    "name": "sofi",
+    "ok": true,
+    "count": 61
+  },
+  {
+    "name": "robinhood",
+    "ok": true,
+    "count": 178
+  },
+  {
+    "name": "savvy",
+    "ok": true,
+    "count": 37
+  },
+  {
+    "name": "vestwell",
+    "ok": true,
+    "count": 36
+  },
+  {
+    "name": "chime",
+    "ok": true,
+    "count": 79
+  },
+  {
+    "name": "affirm",
+    "ok": true,
+    "count": 217
+  },
+  {
+    "name": "brex",
+    "ok": true,
+    "count": 271
+  },
+  {
+    "name": "coinbase",
+    "ok": true,
+    "count": 260
+  },
+  {
+    "name": "upstart",
+    "ok": true,
+    "count": 73
+  },
+  {
+    "name": "mercury",
+    "ok": true,
+    "count": 66
+  },
+  {
+    "name": "plaid",
+    "ok": true,
+    "count": 143
+  },
+  {
+    "name": "nerdwallet",
+    "ok": true,
+    "count": 27
+  },
+  {
+    "name": "acorns",
+    "ok": true,
+    "count": 8
+  },
+  {
+    "name": "wealthfront",
+    "ok": true,
+    "count": 18
+  },
+  {
+    "name": "raymondjames",
+    "ok": false,
+    "count": 0,
+    "error": "raymondjames: HTTP Error 429: Too Many Requests"
+  },
+  {
+    "name": "merrill",
+    "ok": false,
+    "count": 0,
+    "error": "merrill: HTTP Error 429: Too Many Requests"
+  },
+  {
+    "name": "morganstanley",
+    "ok": false,
+    "count": 0,
+    "error": "morganstanley: HTTP Error 429: Too Many Requests"
+  },
+  {
+    "name": "lpl",
+    "ok": false,
+    "count": 0,
+    "error": "lpl: HTTP Error 429: Too Many Requests"
+  },
+  {
+    "name": "wellsfargo",
+    "ok": false,
+    "count": 0,
+    "error": "wellsfargo: HTTP Error 429: Too Many Requests"
+  },
+  {
+    "name": "fidelity",
+    "ok": false,
+    "count": 0,
+    "error": "fidelity: HTTP Error 429: Too Many Requests"
+  }
+]

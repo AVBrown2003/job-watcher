@@ -1,40 +1,40 @@
 {
-  "run_time": "2026-12-02T06:43:57Z",
+  "run_time": "2026-12-03T11:08:39Z",
   "first_run_date": "2026-11-18",
-  "days_with_success": 9,
-  "open": 5729,
-  "new_today": 61,
-  "removed_today": 38,
+  "days_with_success": 10,
+  "open": 5724,
+  "new_today": 19,
+  "removed_today": 24,
   "sources": [
     {
       "name": "brex",
       "ok": true,
-      "count": 271
+      "count": 274
     },
     {
       "name": "coinbase",
       "ok": true,
-      "count": 260
+      "count": 258
     },
     {
       "name": "affirm",
       "ok": true,
-      "count": 217
+      "count": 218
     },
     {
       "name": "robinhood",
       "ok": true,
-      "count": 178
+      "count": 180
     },
     {
       "name": "plaid",
       "ok": true,
-      "count": 143
+      "count": 141
     },
     {
       "name": "chime",
       "ok": true,
-      "count": 79
+      "count": 76
     },
     {
       "name": "upstart",
@@ -44,22 +44,22 @@
     {
       "name": "mercury",
       "ok": true,
-      "count": 66
+      "count": 68
     },
     {
       "name": "altruist",
       "ok": true,
-      "count": 62
+      "count": 61
     },
     {
       "name": "sofi",
       "ok": true,
-      "count": 61
+      "count": 58
     },
     {
       "name": "savvy",
       "ok": true,
-      "count": 37
+      "count": 36
     },
     {
       "name": "vestwell",
@@ -79,7 +79,7 @@
     {
       "name": "wealthfront",
       "ok": true,
-      "count": 18
+      "count": 17
     },
     {
       "name": "acorns",

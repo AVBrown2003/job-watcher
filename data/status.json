@@ -1,15 +1,15 @@
 {
-  "run_time": "2026-12-05T17:51:21Z",
+  "run_time": "2026-12-06T17:44:52Z",
   "first_run_date": "2026-11-18",
-  "days_with_success": 12,
-  "open": 5721,
-  "new_today": 17,
-  "removed_today": 27,
+  "days_with_success": 13,
+  "open": 5717,
+  "new_today": 1,
+  "removed_today": 5,
   "sources": [
     {
       "name": "brex",
       "ok": true,
-      "count": 262
+      "count": 260
     },
     {
       "name": "coinbase",
@@ -19,12 +19,12 @@
     {
       "name": "affirm",
       "ok": true,
-      "count": 225
+      "count": 226
     },
     {
       "name": "robinhood",
       "ok": true,
-      "count": 181
+      "count": 179
     },
     {
       "name": "plaid",
@@ -84,7 +84,7 @@
     {
       "name": "acorns",
       "ok": true,
-      "count": 8
+      "count": 7
     },
     {
       "name": "fidelity",

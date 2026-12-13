@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-12T02:19:51Z",
+  "run_time": "2026-12-13T01:02:02Z",
   "first_run_date": "2026-11-18",
-  "days_with_success": 18,
-  "open": 5712,
-  "new_today": 28,
-  "removed_today": 31,
+  "days_with_success": 19,
+  "open": 5713,
+  "new_today": 2,
+  "removed_today": 1,
   "sources": [
     {
       "name": "brex",
@@ -14,7 +14,7 @@
     {
       "name": "coinbase",
       "ok": true,
-      "count": 244
+      "count": 245
     },
     {
       "name": "affirm",

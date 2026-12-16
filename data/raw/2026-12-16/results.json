@@ -27,37 +27,37 @@
   {
     "name": "vestwell",
     "ok": true,
-    "count": 38
+    "count": 37
   },
   {
     "name": "chime",
     "ok": true,
-    "count": 76
+    "count": 77
   },
   {
     "name": "affirm",
     "ok": true,
-    "count": 220
+    "count": 218
   },
   {
     "name": "brex",
     "ok": true,
-    "count": 273
+    "count": 272
   },
   {
     "name": "coinbase",
     "ok": true,
-    "count": 225
+    "count": 224
   },
   {
     "name": "upstart",
     "ok": true,
-    "count": 68
+    "count": 67
   },
   {
     "name": "mercury",
     "ok": true,
-    "count": 63
+    "count": 64
   },
   {
     "name": "plaid",
@@ -67,7 +67,7 @@
   {
     "name": "nerdwallet",
     "ok": true,
-    "count": 21
+    "count": 22
   },
   {
     "name": "acorns",

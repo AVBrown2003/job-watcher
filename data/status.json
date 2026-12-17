@@ -1,20 +1,20 @@
 {
-  "run_time": "2026-12-16T19:22:34Z",
+  "run_time": "2026-12-17T15:41:50Z",
   "first_run_date": "2026-11-18",
-  "days_with_success": 22,
-  "open": 5663,
-  "new_today": 36,
-  "removed_today": 56,
+  "days_with_success": 23,
+  "open": 5688,
+  "new_today": 40,
+  "removed_today": 18,
   "sources": [
     {
       "name": "brex",
       "ok": true,
-      "count": 272
+      "count": 274
     },
     {
       "name": "coinbase",
       "ok": true,
-      "count": 224
+      "count": 225
     },
     {
       "name": "affirm",
@@ -24,12 +24,12 @@
     {
       "name": "robinhood",
       "ok": true,
-      "count": 186
+      "count": 213
     },
     {
       "name": "plaid",
       "ok": true,
-      "count": 134
+      "count": 133
     },
     {
       "name": "chime",
@@ -39,7 +39,7 @@
     {
       "name": "upstart",
       "ok": true,
-      "count": 67
+      "count": 65
     },
     {
       "name": "mercury",
@@ -49,30 +49,30 @@
     {
       "name": "sofi",
       "ok": true,
-      "count": 61
+      "count": 64
     },
     {
       "name": "altruist",
       "ok": true,
-      "count": 51
+      "count": 52
     },
     {
       "name": "savvy",
       "ok": true,
-      "count": 38
+      "count": 39
     },
     {
       "name": "vestwell",
       "ok": true,
-      "count": 37
-    },
-    {
-      "name": "nerdwallet",
-      "ok": true,
-      "count": 22
+      "count": 33
     },
     {
       "name": "betterment",
+      "ok": true,
+      "count": 19
+    },
+    {
+      "name": "nerdwallet",
       "ok": true,
       "count": 19
     },

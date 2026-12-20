@@ -1,10 +1,10 @@
 {
-  "run_time": "2026-12-19T14:55:30Z",
+  "run_time": "2026-12-20T15:09:38Z",
   "first_run_date": "2026-11-18",
-  "days_with_success": 25,
-  "open": 5679,
-  "new_today": 35,
-  "removed_today": 32,
+  "days_with_success": 26,
+  "open": 5678,
+  "new_today": 0,
+  "removed_today": 2,
   "sources": [
     {
       "name": "brex",
@@ -19,12 +19,12 @@
     {
       "name": "affirm",
       "ok": true,
-      "count": 219
+      "count": 218
     },
     {
       "name": "robinhood",
       "ok": true,
-      "count": 214
+      "count": 215
     },
     {
       "name": "plaid",
@@ -44,7 +44,7 @@
     {
       "name": "mercury",
       "ok": true,
-      "count": 61
+      "count": 60
     },
     {
       "name": "upstart",

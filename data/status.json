@@ -1,30 +1,30 @@
 {
-  "run_time": "2026-12-22T16:35:02Z",
+  "run_time": "2026-12-23T16:26:06Z",
   "first_run_date": "2026-11-18",
-  "days_with_success": 28,
-  "open": 5665,
-  "new_today": 28,
-  "removed_today": 31,
+  "days_with_success": 29,
+  "open": 5650,
+  "new_today": 20,
+  "removed_today": 37,
   "sources": [
     {
       "name": "brex",
       "ok": true,
-      "count": 283
-    },
-    {
-      "name": "coinbase",
-      "ok": true,
-      "count": 220
+      "count": 279
     },
     {
       "name": "robinhood",
       "ok": true,
-      "count": 217
+      "count": 220
+    },
+    {
+      "name": "coinbase",
+      "ok": true,
+      "count": 219
     },
     {
       "name": "affirm",
       "ok": true,
-      "count": 210
+      "count": 203
     },
     {
       "name": "plaid",
@@ -34,32 +34,32 @@
     {
       "name": "chime",
       "ok": true,
-      "count": 77
+      "count": 74
     },
     {
       "name": "sofi",
       "ok": true,
-      "count": 71
+      "count": 73
     },
     {
       "name": "mercury",
       "ok": true,
-      "count": 58
+      "count": 56
     },
     {
       "name": "upstart",
       "ok": true,
-      "count": 58
+      "count": 56
     },
     {
       "name": "altruist",
       "ok": true,
-      "count": 48
+      "count": 49
     },
     {
       "name": "savvy",
       "ok": true,
-      "count": 39
+      "count": 38
     },
     {
       "name": "vestwell",
@@ -74,7 +74,7 @@
     {
       "name": "betterment",
       "ok": true,
-      "count": 16
+      "count": 15
     },
     {
       "name": "wealthfront",

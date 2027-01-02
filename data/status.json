@@ -1,10 +1,10 @@
 {
-  "run_time": "2027-01-01T17:13:41Z",
+  "run_time": "2027-01-02T16:04:23Z",
   "first_run_date": "2026-11-18",
-  "days_with_success": 38,
-  "open": 5616,
-  "new_today": 4,
-  "removed_today": 18,
+  "days_with_success": 39,
+  "open": 5617,
+  "new_today": 0,
+  "removed_today": 1,
   "sources": [
     {
       "name": "brex",
@@ -14,12 +14,12 @@
     {
       "name": "coinbase",
       "ok": true,
-      "count": 211
+      "count": 210
     },
     {
       "name": "robinhood",
       "ok": true,
-      "count": 199
+      "count": 201
     },
     {
       "name": "affirm",
